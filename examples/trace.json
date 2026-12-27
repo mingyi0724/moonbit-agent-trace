@@ -1,0 +1,26 @@
+[
+  {
+    "name": "travel",
+    "op": "gen_ai.invoke_agent",
+    "duration_ms": 610,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_hit": false
+  },
+  {
+    "name": "weather",
+    "op": "gen_ai.tool",
+    "duration_ms": 130,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_hit": false
+  },
+  {
+    "name": "answer",
+    "op": "gen_ai.chat",
+    "duration_ms": 460,
+    "input_tokens": 160,
+    "output_tokens": 40,
+    "cache_hit": true
+  }
+]

@@ -1,0 +1,51 @@
+// Generated file, DON'T EDIT IT
+package "agent-trace/moonbit-agent-trace/trace"
+
+// Values
+pub fn analyze(Array[Span]) -> Report raise TraceError
+
+pub let buggy_trace : String
+
+pub let fixed_trace : String
+
+pub fn parse_trace(String) -> Array[Span] raise TraceError
+
+// Errors
+pub(all) suberror TraceError {
+  InvalidTrace(String)
+}
+
+// Types and methods
+pub struct RepeatedTool {
+  name : String
+  misses : Int32
+}
+
+pub struct Report {
+  span_count : Int32
+  llm_calls : Int32
+  tool_calls : Int32
+  cache_hits : Int32
+  input_tokens : Int64
+  output_tokens : Int64
+  duration_ms : Int64
+  slowest : Span?
+  repeated_tools : Array[RepeatedTool]
+  observe_calls : Int32
+  observe_input_tokens : Int64
+  wasted_input_tokens : Int64
+}
+pub fn Report::render(Self) -> String
+
+pub(all) struct Span {
+  name : String
+  op : String
+  duration_ms : Int64
+  input_tokens : Int64
+  output_tokens : Int64
+  cache_hit : Bool
+}
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,143 @@
+// Generated file, DON'T EDIT IT
+package "moonbitlang/core/builtin"
+
+// Values
+pub fn[T : Eq + Show] assert_eq(T, T) -> Unit raise Failure
+
+pub fn eprintln(String) -> Unit
+
+pub fn fail(String) -> Unit raise Failure
+
+pub fn println(String) -> Unit
+
+// Errors
+pub(all) suberror Failure {
+  Failure(String)
+}
+
+pub(all) suberror InspectError {
+  InspectError(String)
+}
+
+pub(all) suberror SnapshotError {
+  SnapshotError(String)
+}
+
+// Types and methods
+pub type Unit
+
+pub type Bool
+
+pub type Char
+pub fn Char::to_int(Char) -> Int32
+pub fn Char::to_string(Char) -> String
+
+#alias(Int32)
+pub type Int
+pub fn Int32::to_int64(Int32) -> Int64
+pub impl Eq for Int32
+pub impl Show for Int32
+
+pub type Int64
+pub impl Add for Int64
+pub impl Compare for Int64
+pub impl Eq for Int64
+pub impl Mul for Int64
+pub impl Show for Int64
+pub impl Sub for Int64
+
+pub type UInt16
+pub fn UInt16::to_int(UInt16) -> Int32
+
+pub type String
+#alias("_[_]")
+pub fn String::get(String, Int32) -> UInt16
+pub fn String::length(String) -> Int32
+#alias("_[_:_]")
+pub fn String::view(String, start? : Int32, end? : Int32) -> StringView
+pub impl Eq for String
+pub impl Show for String
+
+pub(all) enum Option[T] {
+  None
+  Some(T)
+}
+
+pub type FixedArray[T]
+#alias("_[_]")
+pub fn[A] FixedArray::get(Self[A], Int32) -> A
+pub fn[A] FixedArray::length(Self[A]) -> Int32
+pub fn[A] FixedArray::make(Int32, A) -> Self[A]
+#alias("_[_]=_")
+pub fn[A] FixedArray::set(Self[A], Int32, A) -> Unit
+
+pub type Error
+
+pub(all) struct Array[T] {
+  mut buf : FixedArray[T]
+  mut len : Int32
+}
+#alias("_[_]")
+pub fn[A] Array::get(Self[A], Int32) -> A
+pub fn[A] Array::length(Self[A]) -> Int32
+pub fn[A] Array::push(Self[A], A) -> Unit
+
+pub(all) struct ArrayView[T] {
+  buf : FixedArray[T]
+  start : Int32
+  end : Int32
+}
+#alias("_[_]")
+pub fn[T] ArrayView::get(Self[T], Int32) -> T
+pub fn[T] ArrayView::length(Self[T]) -> Int32
+
+pub(all) struct Map[K, V] {
+  pairs : Array[(K, V)]
+}
+pub fn[K, V] Map::Map(ArrayView[(K, V)]) -> Self[K, V]
+pub fn[K, V] Map::from_array(ArrayView[(K, V)]) -> Self[K, V]
+pub fn[K : Eq, V] Map::get(Self[K, V], K) -> V?
+pub fn[K : Eq, V] Map::set(Self[K, V], K, V) -> Unit
+
+pub(all) struct StringBuilder {
+  mut data : String
+}
+pub fn StringBuilder::StringBuilder(capacity? : Int32) -> Self
+pub fn StringBuilder::to_string(Self) -> String
+pub fn[T : Show] StringBuilder::write(Self, T) -> Unit
+pub fn StringBuilder::write_char(Self, Char) -> Unit
+pub fn StringBuilder::write_string(Self, String) -> Unit
+pub fn StringBuilder::write_view(Self, StringView) -> Unit
+
+pub type StringView
+pub fn StringView::to_owned(Self) -> String
+
+// Type aliases
+
+// Traits
+pub(open) trait Add {
+  fn add(Self, Self) -> Self
+}
+
+pub(open) trait Compare {
+  fn compare(Self, Self) -> Int32
+  fn lt(Self, Self) -> Bool
+  fn gt(Self, Self) -> Bool
+  fn ge(Self, Self) -> Bool
+}
+
+pub(open) trait Eq {
+  fn equal(Self, Self) -> Bool
+}
+
+pub(open) trait Mul {
+  fn mul(Self, Self) -> Self
+}
+
+pub(open) trait Show {
+  fn to_string(Self) -> String
+}
+
+pub(open) trait Sub {
+  fn sub(Self, Self) -> Self
+}

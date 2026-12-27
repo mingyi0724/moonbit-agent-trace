@@ -1,0 +1,5 @@
+import {
+  "agent-trace/moonbit-agent-trace/trace",
+}
+
+pkgtype(kind: "executable")

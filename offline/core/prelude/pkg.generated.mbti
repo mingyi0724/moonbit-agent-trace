@@ -1,0 +1,70 @@
+// Generated file, DON'T EDIT IT
+package "moonbitlang/core/prelude"
+
+import {
+  "moonbitlang/core/builtin",
+}
+
+// Values
+pub fn[T : @builtin.Eq + @builtin.Show] assert_eq(T, T) -> Unit raise @builtin.Failure
+
+pub fn eprintln(String) -> Unit
+
+pub fn fail(String) -> Unit raise @builtin.Failure
+
+pub fn println(String) -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @builtin {type Array}
+
+pub using @builtin {type Bool}
+
+pub using @builtin {type Char}
+
+pub using @builtin {type Error}
+
+pub using @builtin {type Failure}
+
+pub using @builtin {type FixedArray}
+
+pub using @builtin {type InspectError}
+
+pub using @builtin {type Int}
+
+pub using @builtin {type Int as Int32}
+
+pub using @builtin {type Int64}
+
+pub using @builtin {type Map}
+
+pub using @builtin {type Option}
+
+pub using @builtin {type SnapshotError}
+
+pub using @builtin {type String}
+
+pub using @builtin {type StringBuilder}
+
+pub using @builtin {type StringView}
+
+pub using @builtin {type UInt16}
+
+pub using @builtin {type Unit}
+
+pub using @builtin {trait Add}
+
+pub using @builtin {trait Compare}
+
+pub using @builtin {trait Eq}
+
+pub using @builtin {trait Mul}
+
+pub using @builtin {trait Show}
+
+pub using @builtin {trait Sub}
+
+// Traits
